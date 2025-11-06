@@ -1,38 +1,139 @@
+/* ================================
+   🌌 THEME: STAR WARS STYLE PANEL
+   ================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@400;600&display=swap');
+
+/* === RESET & BASE === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: radial-gradient(circle at 20% 20%, #000010 0%, #020211 100%);
+  color: #f5d76e; /* dorado Star Wars */
+  font-family: 'Rajdhani', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* === SCROLL BAR CUSTOM === */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #f5d76e55;
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #f5d76eaa;
+}
+
+/* === CONTAINER === */
 .App {
+  padding: 2rem;
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* === TITLES === */
+h1, h2 {
+  font-family: 'Orbitron', sans-serif;
+  color: #ffe81f;
+  text-shadow: 0 0 15px #ffe81f88, 0 0 30px #fffae1;
+  letter-spacing: 2px;
+  margin-bottom: 1rem;
+  animation: flicker 3s infinite alternate;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+/* === BUTTONS === */
+button {
+  background: linear-gradient(90deg, #0ff, #00f, #0ff);
+  border: none;
+  color: #fff;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1rem;
+  padding: 12px 24px;
+  margin: 1rem;
+  border-radius: 10px;
+  cursor: pointer;
+  text-transform: uppercase;
+  box-shadow: 0 0 20px #0ff8, 0 0 40px #00f5;
+  transition: all 0.3s ease;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 30px #0ff, 0 0 60px #00f;
+}
+
+/* === CARDS (Character Cards) === */
+.card {
+  background: rgba(10, 10, 25, 0.85);
+  border: 1px solid #ffe81f55;
+  border-radius: 12px;
+  padding: 1rem;
+  color: #fff;
+  box-shadow: 0 0 10px #ffe81f33, inset 0 0 20px #00ffff11;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: fadeInUp 1s ease;
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 0 25px #ffe81f88, 0 0 40px #00ffff44;
+}
+
+/* === CARD TEXT === */
+.card-title {
+  color: #ffe81f;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.1rem;
+  text-shadow: 0 0 8px #ffe81faa;
+}
+
+.card-text {
+  color: #eaeaea;
+  font-size: 0.95rem;
+}
+
+/* === GRID SYSTEM === */
+.container {
+  margin-top: 2rem;
+}
+
+.row {
   display: flex;
-  flex-direction: column;
-  align-items: center;
+  flex-wrap: wrap;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  gap: 1.2rem;
 }
 
-.App-link {
-  color: #61dafb;
+.col {
+  flex: 1 1 200px;
+  max-width: 250px;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+/* === ANIMATIONS === */
+@keyframes flicker {
+  0% { opacity: 1; text-shadow: 0 0 15px #ffe81f88, 0 0 30px #fffae1; }
+  50% { opacity: 0.9; text-shadow: 0 0 20px #ffe81faa, 0 0 50px #ffff99; }
+  100% { opacity: 1; text-shadow: 0 0 25px #ffe81fcc, 0 0 60px #ffffbb; }
+}
+
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+  h1 {
+    font-size: 1.8rem;
   }
-  to {
-    transform: rotate(360deg);
+
+  button {
+    width: 100%;
   }
 }
